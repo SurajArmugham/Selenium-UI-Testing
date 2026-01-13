@@ -4,6 +4,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
@@ -16,6 +17,7 @@ import java.util.logging.Logger;
 public class LoginTests {
     private WebDriver driver;
     private Logger logger;
+    private ChromeOptions options;
 
     @BeforeMethod(alwaysRun = true)
     public void setUp() {
@@ -23,7 +25,9 @@ public class LoginTests {
         logger.setLevel(Level.INFO);
         logger.info("Chrome Brower start");
         // Open page
-        driver = new ChromeDriver();
+        options = new ChromeOptions();
+        options.addArguments("--headless=new", "--no-sandbox", "--disable-dev-shm-usage");
+        driver = new ChromeDriver(options);
 
         /*DesiredCapabilities capabilities = new DesiredCapabilities();
         capabilities.setBrowserName("chrome");
